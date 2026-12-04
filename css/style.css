@@ -4,8 +4,8 @@
    ========================================== */
 
 :root {
-  --primary: #1E5631;
-  --primary-light: #2C8C5A;
+  --primary: #A3440C;
+  --primary-light: #C9682E;
   --accent: #C9A227;
   --accent-light: #E0C25C;
   --bg: #FFF8EE;
@@ -17,7 +17,7 @@
   --success: #2E7D32;
   --danger: #C62828;
   --warning: #B8860B;
-  --shadow: 0 2px 12px rgba(30,86,49,0.12);
+  --shadow: 0 2px 12px rgba(163,68,12,0.12);
   --radius: 10px;
 }
 
@@ -61,7 +61,7 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #1E5631 0%, #2C8C5A 55%, #C9A227 100%);
+  background: linear-gradient(135deg, #A3440C 0%, #C9682E 55%, #C9A227 100%);
   padding: 16px;
 }
 
@@ -135,7 +135,7 @@ body {
 .wedding-banner .banner-text { flex: 0 1 auto; }
 .wedding-banner .banner-icons { font-size: 22px; letter-spacing: 10px; }
 .wedding-banner .banner-title { font-size: 26px; font-weight: 800; margin-top: 6px; }
-.wedding-banner .banner-subtitle { font-size: 12px; color: rgba(30,86,49,0.8); margin-top: 6px; letter-spacing: 2px; text-transform: uppercase; }
+.wedding-banner .banner-subtitle { font-size: 12px; color: rgba(163,68,12,0.8); margin-top: 6px; letter-spacing: 2px; text-transform: uppercase; }
 .wedding-banner .banner-date { font-size: 15px; font-weight: 700; color: var(--primary); margin-top: 8px; }
 .banner-bugle { height: 70px; width: auto; flex-shrink: 0; }
 @media (max-width: 400px) {
@@ -213,7 +213,7 @@ body {
 }
 .dash-tile:hover { transform: translateY(-2px); }
 .dash-tile .dash-icon { font-size: 28px; display: block; margin-bottom: 8px; }
-.dash-tile-1 { background: linear-gradient(135deg, #1E5631, #2C8C5A); }
+.dash-tile-1 { background: linear-gradient(135deg, #A3440C, #C9682E); }
 .dash-tile-2 { background: linear-gradient(135deg, #B8860B, #E0C25C); }
 .dash-tile-3 { background: linear-gradient(135deg, #0F6E6E, #3FB6B6); }
 .dash-tile-4 { background: linear-gradient(135deg, #1C5A8A, #3F8FC6); }
