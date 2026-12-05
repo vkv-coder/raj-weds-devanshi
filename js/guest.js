@@ -86,7 +86,8 @@ function renderNavTabs() {
 let _commonTravelNote = null;
 async function getCommonTravelNote() {
   if (_commonTravelNote) return _commonTravelNote;
-  const { data } = await db.from('rw_travel_note').select('*').eq('id', 1).maybeSingle();
+  const { data, error } = await db.from('rw_travel_note').select('*').eq('id', 1).maybeSingle();
+  if (error) return { _loadFailed: true };
   _commonTravelNote = data || {};
   return _commonTravelNote;
 }
@@ -99,7 +100,8 @@ async function getEffectiveStayInfo() {
     coordName: currentFamily.stay_coordinator_name || note.stay_coordinator_name || null,
     coordPhone: currentFamily.stay_coordinator_phone || note.stay_coordinator_phone || null,
     coordName2: currentFamily.stay_coordinator_name2 || note.stay_coordinator_name2 || null,
-    coordPhone2: currentFamily.stay_coordinator_phone2 || note.stay_coordinator_phone2 || null
+    coordPhone2: currentFamily.stay_coordinator_phone2 || note.stay_coordinator_phone2 || null,
+    _loadFailed: !!note._loadFailed
   };
 }
 
@@ -210,7 +212,7 @@ async function renderHomePage(container) {
 
 // ---------- My Stay (accommodation: place, map, rooms, coordinator) ----------
 async function renderStayPage(container) {
-  const { name, link, coordName2, coordPhone2 } = await getEffectiveStayInfo();
+  const { name, link, coordName2, coordPhone2, _loadFailed } = await getEffectiveStayInfo();
   const members = currentFamily.members || [];
 
   container.innerHTML = `
@@ -224,7 +226,7 @@ async function renderStayPage(container) {
         <div class="form-hint" style="margin-top:8px;">Please reach here</div>
         <div class="ev-links"><a class="ev-link-btn" href="${escapeHtml(link)}" target="_blank" rel="noopener">🗺️ View on Map</a></div>
         ` : ''}
-      ` : `<div class="empty-state"><p>Stay details not added yet. Check back soon.</p></div>`}
+      ` : _loadFailed ? `<div class="empty-state"><p>Could not load stay details — please refresh.</p></div>` : `<div class="empty-state"><p>Stay details not added yet. Check back soon.</p></div>`}
     </div>
     <div class="card">
       <div class="card-title">Room Assignments</div>
@@ -563,7 +565,11 @@ async function renderGalleryPage(container) {
 async function loadGallery() {
   const { data, error } = await db.rpc('rw_get_gallery', { p_code: currentFamily.code });
   const grid = document.getElementById('gallery-grid');
-  if (error || !data || data.length === 0) {
+  if (error) {
+    grid.innerHTML = `<div class="empty-state"><p>Could not load photos — please refresh.</p></div>`;
+    return;
+  }
+  if (!data || data.length === 0) {
     grid.innerHTML = `<div class="empty-state"><p>No photos yet. Be the first to add one!</p></div>`;
     return;
   }
